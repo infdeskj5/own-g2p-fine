@@ -31,6 +31,9 @@ on:
       init_from:
         description: "Weights of init_checkpoint to start from: best (best.pt) or last (state.pt)"
         default: "best"
+      silver_tag:
+        description: "Release of this repository whose silver.jsonl.gz (silver.yml) adds silver readings (empty = none)"
+        default: ""
       cap:
         description: "Silver sentences kept per (character, reading), see g2p/prepare.py (data/boost.tsv raises it for some characters)"
         default: "6000"
@@ -87,8 +90,13 @@ jobs:
         with:
           path: build/sources
           key: sources-v1
+      - name: Get the silver readings (${{ inputs.silver_tag }})
+        if: inputs.silver_tag != ''
+        run: gh release download "${{ inputs.silver_tag }}" -p silver.jsonl.gz -D build/silver
       - name: Build the data
-        run: python -m g2p.prepare --cap "${{ inputs.cap }}" && head -12 build/data/stats.md
+        run: |
+          python -m g2p.prepare --cap "${{ inputs.cap }}" $([ -n "${{ inputs.silver_tag }}" ] && echo --silver build/silver/silver.jsonl.gz)
+          head -12 build/data/stats.md; cat build/data/stats.md >> "$GITHUB_STEP_SUMMARY"
       - name: Load the checkpoint of run ${{ inputs.resume_run }}
         if: inputs.resume_run != ''
         uses: actions/download-artifact@v4
@@ -131,7 +139,7 @@ jobs:
             exit 0
           fi
           gh workflow run train.yml --ref "${{ github.ref_name }}" -f mode=full -f encoder="${{ inputs.encoder }}" \
-            -f revision="${{ inputs.revision }}" -f epochs="${{ inputs.epochs }}" -f lr="${{ inputs.lr }}" -f head_lr="${{ inputs.head_lr }}" -f cap="${{ inputs.cap }}" -f release_tag="${{ inputs.release_tag }}" \
+            -f revision="${{ inputs.revision }}" -f epochs="${{ inputs.epochs }}" -f lr="${{ inputs.lr }}" -f head_lr="${{ inputs.head_lr }}" -f cap="${{ inputs.cap }}" -f silver_tag="${{ inputs.silver_tag }}" -f release_tag="${{ inputs.release_tag }}" \
             -f max_rounds="${{ inputs.max_rounds }}" -f resume_run="${{ github.run_id }}" -f round="$next" -f commit="$COMMIT"
           echo "Round $next started." >> "$GITHUB_STEP_SUMMARY"
       - name: Export and score

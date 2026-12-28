@@ -30,7 +30,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .common import (AISHELL, CPP, CPP_CHARS, ROOT, canon, fetch, is_hanzi, log, read_jsonl, read_lines, unmark,
+from .common import (AISHELL, CPP, CPP_CHARS, ROOT, canon, fetch, is_hanzi, log, read_lines, unmark,
                      write_jsonl)
 
 CORR = ROOT / "data" / "corrections"
@@ -74,9 +74,13 @@ def load_cpp(work):
 
 
 def load_silver(path):
-    """Rows of g2p/silver.py: {"id": "silver/...", "text", "labels"}; training only."""
-    for r in read_jsonl(path):
-        yield {"id": r["id"], "split": "train", "text": r["text"], "labels": [[i, canon(p)] for i, p in r["labels"]]}
+    """Rows of g2p/silver.py: {"id": "silver/...", "text", "labels"}; training only (.jsonl or .jsonl.gz)."""
+    import gzip
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            yield {"id": r["id"], "split": "train", "text": r["text"], "labels": [[i, canon(p)] for i, p in r["labels"]]}
 
 
 def load_aishell(work, split):

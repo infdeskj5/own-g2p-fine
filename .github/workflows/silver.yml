@@ -1,0 +1,67 @@
+name: Silver readings
+
+# Free text labelled where a trained pack, pinyin-pro and pypinyin agree (g2p/silver.py), published as the
+# release asset silver.jsonl.gz of release_tag. train.yml reads it with silver_tag.
+on:
+  workflow_dispatch:
+    inputs:
+      pack_tag:
+        description: "Release of this repository whose fp32 pack labels the text"
+        default: "own-g2p-fine-v1"
+      texts:
+        description: "owner/repo@tag of the silver.jsonl.gz with the free text"
+        default: "infdeskj5/own-ws-model@silver-v1"
+      min_p:
+        default: "0.9"
+      release_tag:
+        default: "silver-readings-v1"
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  silver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install
+        run: |
+          python -m pip install onnxruntime==1.22.0 numpy==2.2.6 -r requirements-audit.txt
+          mkdir -p build/node && cp scripts/node/package.json build/node/ && npm install --prefix build/node --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: build/sources
+          key: sources-v1
+      - name: Build the data (its dev and test sentences are kept out of the silver text)
+        run: python -m g2p.prepare
+      - name: Get the pack and the texts
+        run: |
+          gh release download "${{ inputs.pack_tag }}" -p own-g2p-fp32.zip -D build/zips
+          unzip -q build/zips/own-g2p-fp32.zip -d build/pack
+          spec="${{ inputs.texts }}"
+          gh release download "${spec#*@}" -R "${spec%@*}" -p silver.jsonl.gz -D build/texts
+      - run: python -m g2p.silver --pack build/pack --texts build/texts/silver.jsonl.gz --min-p "${{ inputs.min_p }}" --out build/silver/silver.jsonl
+      - run: cat build/silver/silver.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish ${{ inputs.release_tag }}
+        run: |
+          gzip -9 -k build/silver/silver.jsonl
+          tag="${{ inputs.release_tag }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" build/silver/silver.jsonl.gz build/silver/silver.md --clobber
+          else
+            gh release create "$tag" build/silver/silver.jsonl.gz build/silver/silver.md --target "$GITHUB_SHA" \
+              --title "Silver readings ($tag)" --notes-file build/silver/silver.md
+          fi
