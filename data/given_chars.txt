@@ -1,0 +1,5 @@
+# Characters common in given names. g2p/names.py keeps only those with one reading in the readings table,
+# so the surname is the only polyphone of the name.
+伟芳娜敏静丽强磊军洋勇艳杰涛明超秀霞平刚桂英玉萍红娥玲芬燕彬宇浩凯健俊帆帅旭龙林亮鹏飞鑫波斌辉丹婷雪琳晶
+妍茜倩颖慧莉欣怡佳嘉晨阳博文志国建海峰宏春梅兰凤云秋月金银荣福祥瑞庆德仁义礼智信忠孝安康永泽润锦涵轩梓睿
+子若思雨诗琪瑶璐菲蕾薇晓岚毅坤鸿振庭清源弘远立成达胜生豪杨柳松竹昊然晗彤琦钰蓉莹冰洁琴楠璇婉妮淑馨悦

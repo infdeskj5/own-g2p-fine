@@ -58,3 +58,19 @@ def test_repo_corrections_parse():
         assert re.compile(row["pattern"]).groups == 1, row
     for row in tsv(CORR / "audit_decisions.tsv"):
         assert row["char"] in row["word"] and row["decision"] in ("fix", "keep"), row
+
+
+def test_names():
+    from g2p import names
+    from g2p.prepare import load_table
+    table = load_table(None)
+    assert names.clash("华丽说", 0, 1, {"华丽"}) and not names.clash("华丽说", 0, 2, {"华丽"})
+    assert not names.clash("老纪说", 1, 1, {"老人"})
+    train, test = names.generate(table, per=20, per_test=3)
+    assert train and test and train == names.generate(table, per=20, per_test=3)[0]
+    assert not {r["text"] for r in train} & {r["text"] for r in test}
+    sur = {r["surname"]: r["reading"].split() for r in names.rows(names.DATA / "surnames.tsv")}
+    for r in train + test:
+        for i, p in r["labels"]:
+            assert p in table[r["text"][i]] and len(table[r["text"][i]]) > 1
+            assert any(p in ps and r["text"][i] in s for s, ps in sur.items())

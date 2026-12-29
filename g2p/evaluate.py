@@ -2,7 +2,7 @@
 """
 Scores a pack (see infer.py) on the test files of build/data and writes a Markdown report.
 
-Test sets: CPP test (mainland readings, one character per sentence) and
+Test sets: CPP test (mainland readings, one character per sentence), surnames (g2p/names.py) and
 "everyday" (AISHELL-3 test transcripts with the hand corrections). Each labelled polyphone counts once;
 "neutral tone ignored" also accepts an answer that differs from the gold only by a neutral tone.
 
@@ -18,7 +18,8 @@ from pathlib import Path
 from .common import read_jsonl
 from .infer import G2P
 
-TESTS = {"test_everyday": "Everyday (AISHELL-3 test, corrected)", "test_cpp": "CPP test"}
+TESTS = {"test_everyday": "Everyday (AISHELL-3 test, corrected)", "test_cpp": "CPP test",
+         "test_names": "Surnames (g2p/names.py test templates)"}
 REFERENCE = {}  # model -> score lines added to the report (none: compare packs with .github/workflows/evaluate.yml)
 
 

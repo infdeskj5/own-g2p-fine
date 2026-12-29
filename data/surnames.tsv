@@ -1,0 +1,50 @@
+# Surnames read differently from the character's everyday reading (Mainland standard, as in 现代汉语词典 and
+# the 《普通话异读词审音表》). Facts about the language: no third-party text was copied. g2p/names.py makes
+# training sentences from them (a full name or the surname alone in a template); every row is used, whether or
+# not a test sentence holds that surname.
+# reading: the surname's reading, one per character, space-separated; usual: the reading most words have.
+# Not in data/readings_table.tsv (CC-CEDICT lacks the reading), so left out: 种 chong2, 粘 nian4.
+# Left out on purpose: surnames with two common readings (乐 yue4/le4, 覃 qin2/tan2, 隽 juan4/jun4, 朝 chao2/zhao1).
+surname	reading	usual	note
+纪	ji3	ji4
+任	ren2	ren4
+曾	zeng1	ceng2
+单	shan4	dan1
+解	xie4	jie3
+区	ou1	qu1
+仇	qiu2	chou2
+朴	piao2	pu3	Korean surnames too
+查	zha1	cha2
+盖	ge3	gai4
+华	hua4	hua2
+葛	ge3	ge2	also 诸葛
+繁	po2	fan2
+缪	miao4	mou2
+翟	zhai2	di2
+召	shao4	zhao4
+祭	zhai4	ji4
+那	na1	na4
+都	du1	dou1
+秘	bi4	mi4
+过	guo1	guo4
+宁	ning4	ning2
+折	she2	zhe2
+哈	ha3	ha1
+角	jue2	jiao3
+薄	bo2	bao2
+曲	qu1	qu3
+重	chong2	zhong4
+洗	xian3	xi3
+肖	xiao1	xiao4
+占	zhan1	zhan4
+应	ying1	ying4
+相	xiang4	xiang1
+便	pian2	bian4
+乜	nie4	mie1
+长孙	zhang3 sun1	chang2	compound surname
+尉迟	yu4 chi2	wei4	compound surname
+万俟	mo4 qi2	wan4	compound surname
+澹台	tan2 tai2	dan4	compound surname
+令狐	ling2 hu2	ling4	compound surname
+拓跋	tuo4 ba2	ta4	compound surname
+诸葛	zhu1 ge3	ge2	compound surname

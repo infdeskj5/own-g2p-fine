@@ -1,0 +1,52 @@
+# Sentence templates for g2p/names.py. {N}: a full name (surname + one or two given-name characters);
+# {S}: the surname alone. split: train (training sentences) or test (names_test.jsonl, never trained on),
+# so a score on the test templates shows whether the model learned the surname or the template.
+# A surname alone needs a cue that it is a name (老, 小, 姓, 师傅): 都总 or 相总 alone could be read as words.
+# Only the surname is labelled; the other characters of a template keep no label.
+split	template
+train	本报记者{N}报道
+train	随便放一首{N}的歌
+train	我想听{N}唱的歌
+train	{N}表示目前还没有收到通知
+train	{N}认为这个问题需要时间
+train	据{N}介绍
+train	{N}在接受采访时说
+train	主演是{N}
+train	{N}是谁
+train	{N}的老婆是谁
+train	{N}主演的电影有哪些
+train	导演{N}透露
+train	{N}教授指出
+train	{N}先生今天来了吗
+train	{N}女士请到前台
+train	{N}老师布置了作业
+train	{N}同学请回答
+train	{N}在微博晒出照片
+train	总经理{N}出席了会议
+train	{N}和家人住在北京
+train	给{N}打个电话
+train	帮我查一下{N}的资料
+train	{N}获得了冠军
+train	{N}出生于一九八五年
+train	{N}的新书已经上市
+train	他叫{N}
+train	我的朋友{N}
+train	{N}医生正在查房
+train	{N}说他明天就走
+train	观众很喜欢{N}
+train	我姓{S}
+train	老{S}今天没来
+train	小{S}你好
+train	姓{S}的那位先生来了
+train	我们去老{S}家吃饭
+train	{S}师傅修好了车
+train	那位{S}阿姨是我的邻居
+train	{S}老板请客
+test	来自上海的{N}
+test	放一首{N}的新歌
+test	{N}的父亲是一名医生
+test	记者{N}从现场发回报道
+test	{N}昨天宣布退役
+test	请{N}到三号窗口
+test	{S}大爷每天早上跑步
+test	{S}经理在吗
