@@ -193,6 +193,9 @@ def main():
     ap.add_argument("--silver", default="", help="g2p/silver.py output (empty = none)")
     ap.add_argument("--cap", type=int, default=6000,
                     help="silver sentences are kept while one of their (character, reading) pairs has fewer labels than this")
+    ap.add_argument("--cap-mode", choices=["sentences", "labels"], default="sentences",
+                    help="sentences: a silver sentence is kept whole while one of its pairs is under the cap; "
+                         "labels: only its labels whose pair is under the cap are kept")
     ap.add_argument("--boost", default=str(ROOT / "data" / "boost.tsv"),
                     help="char<TAB>cap: a higher cap for characters the model still gets wrong (empty = none)")
     ap.add_argument("--no-aishell", action="store_true")
@@ -298,7 +301,14 @@ def main():
     random.Random(1313).shuffle(silver_rows)
     for r in silver_rows:
         pairs = [(r["text"][i], p) for i, p in r["labels"]]
-        if any(pair_count[x] < boost.get(x[0], a.cap) for x in pairs):
+        if a.cap_mode == "labels":
+            keep = [lab for lab, x in zip(r["labels"], pairs) if pair_count[x] < boost.get(x[0], a.cap)]
+            if keep:
+                train.append({**r, "labels": keep})
+                pair_count.update((r["text"][i], p) for i, p in keep)
+            else:
+                capped += 1
+        elif any(pair_count[x] < boost.get(x[0], a.cap) for x in pairs):
             train.append(r)
             pair_count.update(pairs)
         else:
