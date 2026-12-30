@@ -28,6 +28,9 @@ on:
       init_checkpoint:
         description: "Fine-tune instead of starting from the encoder: <release tag>/<checkpoint zip> (build/train of a finished training)"
         default: ""
+      init_run:
+        description: "Fine-tune from the checkpoint artifact of this run id instead (a finished training round)"
+        default: ""
       init_from:
         description: "Weights of init_checkpoint to start from: best (best.pt) or last (state.pt)"
         default: "best"
@@ -112,8 +115,16 @@ jobs:
           path: build/train
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
+      - name: Load the model to fine-tune (run ${{ inputs.init_run }})
+        if: inputs.resume_run == '' && inputs.init_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: checkpoint
+          path: build/init
+          run-id: ${{ inputs.init_run }}
+          github-token: ${{ github.token }}
       - name: Load the model to fine-tune
-        if: inputs.resume_run == '' && inputs.init_checkpoint != ''
+        if: inputs.resume_run == '' && inputs.init_checkpoint != '' && inputs.init_run == ''
         run: |
           init="${{ inputs.init_checkpoint }}"
           gh release download "${init%%/*}" -p "${init#*/}" -D build/zips
