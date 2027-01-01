@@ -11,6 +11,9 @@ Only sources whose licence allows commercial use (pinned, see common.py):
   names     g2p/names.py: surnames read differently from their character (纪 ji3, 任 ren2...) in sentence
             templates. The test templates always give test_names.jsonl; --names adds the train templates'
             sentences to train.jsonl and some more of them (other names) to dev.jsonl.
+  places    g2p/places.py: place names of CC-CEDICT with a character read in a rare way (六安 lu4, 台州 tai1,
+            成都 du1...) in sentence templates. test_places.jsonl always; --places adds the train templates'
+            sentences to train.jsonl and a few more to dev.jsonl.
 
 Readings table (which characters are polyphones and which readings they have):
   data/readings_table.tsv (g2p/table.py: CC-CEDICT, CC BY-SA 4.0, + CPP's list), then data/candidates.tsv
@@ -20,7 +23,7 @@ Corrections, applied in this order to every source (data/corrections/README.md):
   items.tsv     one sentence, one position
   patterns.tsv  a regular expression with one group that marks the character, and its reading
 
-Output in --out: train.jsonl, dev.jsonl, test_cpp.jsonl, test_everyday.jsonl, test_names.jsonl
+Output in --out: train.jsonl, dev.jsonl, test_cpp.jsonl, test_everyday.jsonl, test_names.jsonl, test_places.jsonl
 (one JSON per line: {"id", "text", "labels": [[index, reading], ...]}; in test files a reading may be
 "a|b" when both are right), readings.json, labels.txt, corrections_applied.tsv, stats.md.
 """
@@ -33,7 +36,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from . import names
+from . import names, places
 from .common import (AISHELL, CPP, CPP_CHARS, ROOT, canon, fetch, is_hanzi, log, read_lines, unmark,
                      write_jsonl)
 
@@ -201,6 +204,7 @@ def main():
                     help="char<TAB>cap: a higher cap for characters the model still gets wrong (empty = none)")
     ap.add_argument("--no-aishell", action="store_true")
     ap.add_argument("--names", action="store_true", help="add g2p/names.py's training sentences (and its dev sentences to dev.jsonl)")
+    ap.add_argument("--places", action="store_true", help="add g2p/places.py's training sentences (and its dev sentences to dev.jsonl)")
     a = ap.parse_args()
     work, out = Path(a.work), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -237,6 +241,8 @@ def main():
         sources.append(("aishell3", load_aishell(work, "train"), True))
     names_train, names_test, names_dev = names.generate(table)
     sources.append(("names", iter(names_test + (names_train + names_dev if a.names else [])), False))
+    places_train, places_test, places_dev = places.generate(table)
+    sources.append(("places", iter(places_test + (places_train + places_dev if a.places else [])), False))
     for name, it, sandhi in sources:
         for row in it:
             if row := clean(row, sandhi):
@@ -268,14 +274,15 @@ def main():
         sys.exit("corrections that give a reading the table lacks (add it to data/candidates.tsv or fix the correction):\n"
                  + "\n".join(corr.errors))
 
-    tests = {"test_cpp": rows["cpp", "test"], "test_everyday": everyday, "test_names": rows["names", "test"]}
+    tests = {"test_cpp": rows["cpp", "test"], "test_everyday": everyday, "test_names": rows["names", "test"],
+             "test_places": rows["places", "test"]}
     held = {r["text"] for v in tests.values() for r in v}
     dev_rows = [r for k, v in rows.items() if k[1] == "dev" for r in v if r["text"] not in held]
     held |= {r["text"] for r in dev_rows}
 
     # Training rows: one per sentence; labels merged, a position with two different labels dropped.
     merged, conflicts = {}, []
-    order = [("cpp", "train"), ("aishell3", "train"), ("names", "train"), ("silver", "train")]
+    order = [("cpp", "train"), ("aishell3", "train"), ("names", "train"), ("places", "train"), ("silver", "train")]
     for key in order:
         for r in rows.get(key, []):
             if r["text"] in held:

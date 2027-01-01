@@ -49,6 +49,9 @@ on:
       names:
         description: "Add g2p/names.py's surname sentences to the training data (true/false)"
         default: "false"
+      places:
+        description: "Add g2p/places.py's place-name sentences to the training data (true/false)"
+        default: "false"
       release_tag:
         default: "own-g2p-fine-v1"
       prerelease:
@@ -111,7 +114,7 @@ jobs:
       - name: Build the data
         run: |
           python -m g2p.prepare --cap "${{ inputs.cap }}" --cap-mode "${{ inputs.cap_mode }}" $([ -n "${{ inputs.silver_tag }}" ] && echo --silver build/silver/silver.jsonl.gz) \
-            $([ "${{ inputs.names }}" = "true" ] && echo --names)
+            $([ "${{ inputs.names }}" = "true" ] && echo --names) $([ "${{ inputs.places }}" = "true" ] && echo --places)
           head -12 build/data/stats.md; cat build/data/stats.md >> "$GITHUB_STEP_SUMMARY"
       - name: Load the checkpoint of run ${{ inputs.resume_run }}
         if: inputs.resume_run != ''
@@ -163,7 +166,7 @@ jobs:
             exit 0
           fi
           gh workflow run train.yml --ref "${{ github.ref_name }}" -f mode=full -f encoder="${{ inputs.encoder }}" \
-            -f revision="${{ inputs.revision }}" -f epochs="${{ inputs.epochs }}" -f lr="${{ inputs.lr }}" -f head_lr="${{ inputs.head_lr }}" -f cap="${{ inputs.cap }}" -f cap_mode="${{ inputs.cap_mode }}" -f silver_tag="${{ inputs.silver_tag }}" -f names="${{ inputs.names }}" -f export_weights="${{ inputs.export_weights }}" -f release_tag="${{ inputs.release_tag }}" -f prerelease="${{ inputs.prerelease }}" \
+            -f revision="${{ inputs.revision }}" -f epochs="${{ inputs.epochs }}" -f lr="${{ inputs.lr }}" -f head_lr="${{ inputs.head_lr }}" -f cap="${{ inputs.cap }}" -f cap_mode="${{ inputs.cap_mode }}" -f silver_tag="${{ inputs.silver_tag }}" -f names="${{ inputs.names }}" -f places="${{ inputs.places }}" -f export_weights="${{ inputs.export_weights }}" -f release_tag="${{ inputs.release_tag }}" -f prerelease="${{ inputs.prerelease }}" \
             -f max_rounds="${{ inputs.max_rounds }}" -f resume_run="${{ github.run_id }}" -f round="$next" -f commit="$COMMIT"
           echo "Round $next started." >> "$GITHUB_STEP_SUMMARY"
       - name: Use the last weights

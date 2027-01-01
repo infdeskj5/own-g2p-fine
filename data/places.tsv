@@ -1,0 +1,115 @@
+# Place names of CC-CEDICT (CC BY-SA 4.0, https://cc-cedict.org) with a character read in a way that is rare
+# for it (under 25% of its labels in own-g2p-fine's training sentences). labels: index:reading of the
+# labelled characters. Built by: python -m g2p.places --build --cedict <zip> --train build/data/train.jsonl
+place	reading	labels	cc-cedict definition
+东京都	dong1 jing1 du1	2:du1	Tokyo Metropolis (one of Japan's 47 prefecture-level administrative divisions)
+东阿县	dong1 e1 xian4	1:e1	Dong'e, a county in Liaocheng City 聊城市[Liao2 cheng2 Shi4], Shandong
+丰都县	feng1 du1 xian4	1:du1	Fengdu, a county in Chongqing 重慶|重庆[Chong2 qing4]
+丹棱县	dan1 ling2 xian4	1:ling2	Danling, a county in Meishan City 眉山市[Mei2 shan1 Shi4], Sichuan
+丽水市	li2 shui3 shi4	0:li2	Lishui, prefecture-level city in Zhejiang Province 浙江省[Zhe4 jiang1 Sheng3]
+乌什县	wu1 shi2 xian4	1:shi2	Uqturpan, a county in Aksu Prefecture 阿克蘇地區|阿克苏地区[A1 ke4 su1 Di4 qu1], Xinjiang
+乐都区	le4 du1 qu1	1:du1	Ledu, a district of Haidong City 海東市|海东市[Hai3 dong1 Shi4], Qinghai
+乐陵市	lao4 ling2 shi4	0:lao4	Laoling, a county-level city in Dezhou City 德州市[De2 zhou1 Shi4], Shandong
+于都县	yu2 du1 xian4	1:du1	Yudu, a county in Ganzhou City 贛州市|赣州市[Gan4 zhou1 Shi4], Jiangxi
+京都府	jing1 du1 fu3	1:du1	Kyoto (prefecture in Japan)
+什邡市	shi2 fang1 shi4	0:shi2	Shifang, a county-level city in Deyang City 德陽市|德阳市[De2 yang2 Shi4], Sichuan
+令狐	ling2 hu2	0:ling2	old place name (in present-day Linyi County 臨猗縣|临猗县[Lin2 yi1 Xian4], Shanxi)
+任丘市	ren2 qiu1 shi4	0:ren2	Renqiu, a county-level city in Cangzhou City 滄州市|沧州市[Cang1 zhou1 Shi4], Hebei
+任泽区	ren2 ze2 qu1	0:ren2	Renze, a district of Xingtai City 邢臺市|邢台市[Xing2 tai2 Shi4], Hebei
+信都区	xin4 du1 qu1	1:du1	Xindu, a district of Xingtai City 邢臺市|邢台市[Xing2 tai2 Shi4], Hebei
+克什克腾	ke4 shi2 ke4 teng2	1:shi2	Hexigten banner or Kesigüten khoshuu in Chifeng 赤峰[Chi4 feng1], Inner Mongolia
+六合区	lu4 he2 qu1	0:lu4	Luhe, a district of Nanjing City 南京市[Nan2 jing1 Shi4], Jiangsu
+六安市	lu4 an1 shi4	0:lu4	Lu'an, prefecture-level city in Anhui Province 安徽省[An1 hui1 Sheng3]
+兴都库什	xing1 du1 ku4 shi2	1:du1 3:shi2	the Hindu Kush (mountain range)
+华山	hua4 shan1	0:hua4	Mt Hua in Shaanxi, western mountain of the Five Sacred Mountains 五嶽|五岳[Wu3 yue4]
+华龙区	hua4 long2 qu1	0:hua4	Hualong, a district of Puyang City 濮陽市|濮阳市[Pu2 yang2 Shi4], Henan
+古纤道	gu3 qian4 dao4	1:qian4	Old Towpath along the Grand Canal in Zhejiang Province
+召陵区	shao4 ling2 qu1	0:shao4	Shaoling, a district of Luohe City 漯河市[Luo4 he2 Shi4], Henan
+台州市	tai1 zhou1 shi4	0:tai1	Taizhou, prefecture-level city in Zhejiang Province 浙江省[Zhe4 jiang1 Sheng3]
+吴堡县	wu2 bu3 xian4	1:bu3	Wubu, a county in Yulin City 榆林市[Yu2 lin2 Shi4], Shaanxi
+商都县	shang1 du1 xian4	1:du1	Shangdu, a county in Ulanqab City 烏蘭察布市|乌兰察布市[Wu1 lan2 cha2 bu4 Shi4], Inner Mon
+喀什地区	ka1 shi2 di4 qu1	1:shi2	Kashgar, prefecture in Xinjiang Uyghur Autonomous Region 新疆維吾爾自治區|新疆维吾尔自治区[Xin1 
+喀什市	ka1 shi2 shi4	1:shi2	Kashgar, a county-level city in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang
+塔扎	ta3 za1	1:za1	Taza (a city in northern Morocco)
+大埔	da4 bu4	1:bu4	Dabu County in Meizhou 梅州[Mei2 zhou1], Guangdong
+大埔县	da4 bu4 xian4	1:bu4	Dabu, a county in Meizhou City 梅州市[Mei2 zhou1 Shi4], Guangdong
+天台县	tian1 tai1 xian4	1:tai1	Tiantai, a county in Taizhou City 台州市[Tai1 zhou1 Shi4], Zhejiang
+奥什	ao4 shi2	1:shi2	Osh (city in Kyrgyzstan)
+宁都县	ning2 du1 xian4	1:du1	Ningdu, a county in Ganzhou City 贛州市|赣州市[Gan4 zhou1 Shi4], Jiangxi
+宕昌县	tan4 chang1 xian4	0:tan4	Tanchang, a county in Longnan City 隴南市|陇南市[Long3 nan2 Shi4], Gansu
+宜都市	yi2 du1 shi4	1:du1	Yidu, a county-level city in Yichang City 宜昌市[Yi2 chang1 Shi4], Hubei
+尉犁县	yu4 li2 xian4	0:yu4	Yuli, a county in Bayingolin Mongol Autonomous Prefecture 巴音郭楞蒙古自治州[Ba1 yin1 guo
+尧都区	yao2 du1 qu1	1:du1	Yaodu, a district of Linfen City 臨汾市|临汾市[Lin2 fen2 Shi4], Shanxi
+巴尔的摩	ba1 er3 di4 mo2	2:di4	Baltimore (place name, surname etc)
+布什尔	bu4 shi2 er3	1:shi2	Bushehr Province of southern Iran, bordering on the Persian Gulf
+廊坊市	lang2 fang2 shi4	1:fang2	Langfang, prefecture-level city in Hebei Province 河北省[He2 bei3 Sheng3]
+开都河	kai1 du1 he2	1:du1	Kaidu River, Xinjiang
+成都市	cheng2 du1 shi4	1:du1	Chengdu, sub-provincial city and capital of Sichuan Province 四川省[Si4 chuan1 Shen
+斗六	dou3 liu4	0:dou3	Douliu or Touliu city in Yunlin county 雲林縣|云林县[Yun2 lin2 xian4], Taiwan
+斗六市	dou3 liu4 shi4	0:dou3	Douliu or Touliu city in Yunlin county 雲林縣|云林县[Yun2 lin2 xian4], Taiwan
+斗门区	dou3 men2 qu1	0:dou3	Doumen, a district of Zhuhai City 珠海市[Zhu1 hai3 Shi4], Guangdong
+新都区	xin1 du1 qu1	1:du1	Xindu, a district of Chengdu City 成都市[Cheng2 du1 Shi4], Sichuan
+昆都仑区	kun1 du1 lun2 qu1	1:du1	Hondlon, a district of Baotou City 包頭市|包头市[Bao1 tou2 Shi4], Inner Mongolia
+昌都市	chang1 du1 shi4	1:du1	Qamdo, prefecture-level city in Tibet Autonomous Region 西藏自治區|西藏自治区[Xi1 zang4 Zi
+昭披耶河	zhao1 pi1 ye2 he2	2:ye2	Chao Phraya River, the main river of Thailand
+曲松县	qu1 song1 xian4	0:qu1	Qusum, a county in Shannan City 山南市[Shan1 nan2 Shi4], Tibet
+曲阜市	qu1 fu4 shi4	0:qu1	Qufu, hometown of Confucius 孔子[Kong3 zi3], now a county-level city in Jining 濟寧市
+曾都区	zeng1 du1 qu1	0:zeng1 1:du1	Zengdu, a district of Suizhou City 隨州市|随州市[Sui2 zhou1 Shi4], Hubei
+望都县	wang4 du1 xian4	1:du1	Wangdu, a county in Baoding City 保定市[Bao3 ding4 Shi4], Hebei
+朝歌	zhao1 ge1	0:zhao1	Zhaoge, capital of the Shang dynasty 商朝
+武都区	wu3 du1 qu1	1:du1	Wudu, a district of Longnan City 隴南市|陇南市[Long3 nan2 Shi4], Gansu
+武都市	wu3 du1 shi4	1:du1	Wudu city in Gansu
+殷都区	yin1 du1 qu1	1:du1	Yindu, a district of Anyang City 安陽市|安阳市[An1 yang2 Shi4], Henan
+水磨沟区	shui3 mo4 gou1 qu1	1:mo4	Shuimogou, a district of Ürümqi City 烏魯木齊市|乌鲁木齐市[Wu1 lu3 mu4 qi2 Shi4], Xinjiang
+江都区	jiang1 du1 qu1	1:du1	Jiangdu, a district of Yangzhou City 揚州市|扬州市[Yang2 zhou1 Shi4], Jiangsu
+河西堡	he2 xi1 pu4	2:pu4	Hexipu, a town in Yongchang County 永昌縣|永昌县[Yong3 chang1 Xian4], Jinchang 金昌[Jin1
+波隆那	bo1 long1 na4	1:long1	Bologna, city in Northern Italy
+泷水	shuang1 shui3	0:shuang1	Shuang river in Hunan and Guangdong (modern Wu river 武水)
+洪洞县	hong2 tong2 xian4	1:tong2	Hongtong, a county in Linfen City 臨汾市|临汾市[Lin2 fen2 Shi4], Shanxi
+济南市	ji3 nan2 shi4	0:ji3	Jinan, sub-provincial city and capital of Shandong Province 山東省|山东省[Shan1 dong1 
+济宁市	ji3 ning2 shi4	0:ji3	Jining, prefecture-level city in Shandong Province 山東省|山东省[Shan1 dong1 Sheng3]
+济阳区	ji3 yang2 qu1	0:ji3	Jiyang, a district of Jinan City 濟南市|济南市[Ji3 nan2 Shi4], Shandong
+浚县	xun4 xian4	0:xun4	Xun County or Xunxian, a county in Hebi City 鶴壁市|鹤壁市[He4 bi4 Shi4], Henan
+涡阳县	guo1 yang2 xian4	0:guo1	Guoyang, a county in Bozhou City 亳州市[Bo2 zhou1 Shi4], Anhui
+班什	ban1 shi2	1:shi2	Binche (Belgian city)
+番禺区	pan1 yu2 qu1	0:pan1	Panyu, a district of Guangzhou City 廣州市|广州市[Guang3 zhou1 Shi4], Guangdong
+的黎波里	di4 li2 bo1 li3	0:di4	Tripoli, capital of Libya
+盐都区	yan2 du1 qu1	1:du1	Yandu, a district of Yancheng City 鹽城市|盐城市[Yan2 cheng2 Shi4], Jiangsu
+监利市	jian4 li4 shi4	0:jian4	Jianli, a county-level city in Jingzhou City 荊州市|荆州市[Jing1 zhou1 Shi4], Hubei
+相城区	xiang4 cheng2 qu1	0:xiang4	Xiangcheng, a district of Suzhou City 蘇州市|苏州市[Su1 zhou1 Shi4], Jiangsu
+相山区	xiang4 shan1 qu1	0:xiang4	Xiangshan, a district of Huaibei City 淮北市[Huai2 bei3 Shi4], Anhui
+秦都区	qin2 du1 qu1	1:du1	Qindu, a district of Xianyang City 咸陽市|咸阳市[Xian2 yang2 Shi4], Shaanxi
+穆棱市	mu4 ling2 shi4	1:ling2	Muling, a county-level city in Mudanjiang City 牡丹江市[Mu3 dan1 jiang1 Shi4], Heilo
+繁峙县	fan2 shi4 xian4	1:shi4	Fanshi, a county in Xinzhou City 忻州市[Xin1 zhou1 Shi4], Shanxi
+红寺堡区	hong2 si4 bu3 qu1	2:bu3	Hongsibu, a district of Wuzhong City 吳忠市|吴忠市[Wu2 zhong1 Shi4], Ningxia
+约维克	yao1 wei2 ke4	0:yao1	Gjøvik (city in Oppland, Norway)
+绥棱县	sui2 ling2 xian4	1:ling2	Suiling, a county in Suihua City 綏化市|绥化市[Sui2 hua4 Shi4], Heilongjiang
+绿园区	lu4 yuan2 qu1	0:lu4	Luyuan, a district of Changchun City 長春市|长春市[Chang2 chun1 Shi4], Jilin
+考波什堡	kao3 bo1 shi2 bao3	2:shi2	Kaposvár in southwest Hungary, capital of Somogy County 紹莫吉州|绍莫吉州[Shao4 mo4 ji2 
+花都区	hua1 du1 qu1	1:du1	Huadu, a district of Guangzhou City 廣州市|广州市[Guang3 zhou1 Shi4], Guangdong
+莲都区	lian2 du1 qu1	1:du1	Liandu, a district of Lishui City 麗水市|丽水市[Li2 shui3 Shi4], Zhejiang
+蔚县	yu4 xian4	0:yu4	Yu County or Yuxian, a county in Zhangjiakou City 張家口市|张家口市[Zhang1 jia1 kou3 Shi
+襄都区	xiang1 du1 qu1	1:du1	Xiangdu, a district of Xingtai City 邢臺市|邢台市[Xing2 tai2 Shi4], Hebei
+西门町	xi1 men2 ding1	2:ding1	Ximending (neighborhood in Wanhua district, Taipei)
+观塘	guan4 tang2	0:guan4	Kwun Tong district of Kowloon, Hong Kong
+郫都区	pi2 du1 qu1	1:du1	Pidu, a district of Chengdu City 成都市[Cheng2 du1 Shi4], Sichuan
+都兰县	du1 lan2 xian4	0:du1	Dulan, a county in Haixi Mongol and Tibetan Autonomous Prefecture 海西蒙古族藏族自治州[Hai
+都匀市	du1 yun2 shi4	0:du1	Duyun, a county-level city in Qiannan Buyei and Miao Autonomous Prefecture 黔南布依族
+都庞岭	du1 pang2 ling3	0:du1	Dupang mountain range between south Hunan and Guangdong
+都昌县	du1 chang1 xian4	0:du1	Duchang, a county in Jiujiang City 九江市[Jiu3 jiang1 Shi4], Jiangxi
+都江堰市	du1 jiang1 yan4 shi4	0:du1	Dujiangyan, a county-level city in Chengdu City 成都市[Cheng2 du1 Shi4], Sichuan
+酆都	feng1 du1	1:du1	old variant of 豐都|丰都[Feng1 du1]
+铅山县	yan2 shan1 xian4	0:yan2	Yanshan, a county in Shangrao City 上饒市|上饶市[Shang4 rao2 Shi4], Jiangxi
+闽侯县	min3 hou4 xian4	1:hou4	Minhou, a county in Fuzhou City 福州市[Fu2 zhou1 Shi4], Fujian
+阆风	lang2 feng1	0:lang2	Langfeng Mountain
+阆风巅	lang2 feng1 dian1	0:lang2	Langfeng Mountain
+阿卡提	a1 ka3 di1	2:di1	Arcadia (Greek prefecture on the Peloponnese)
+阿图什市	a1 tu2 shi2 shi4	2:shi2	Artush, a county-level city in Kizilsu Kyrgyz Autonomous Prefecture 克孜勒蘇柯爾克孜自治州|
+雷扎耶湖	lei2 zha2 ye1 hu2	1:zha2	Lake Urmia, northwest Iran, a major salt lake
+马拉喀什	ma3 la1 ka1 shi2	3:shi2	Marrakech (city in Morocco)
+高要区	gao1 yao1 qu1	1:yao1	Gaoyao, a district of Zhaoqing City 肇慶市|肇庆市[Zhao4 qing4 Shi4], Guangdong
+魏都区	wei4 du1 qu1	1:du1	Weidu, a district of Xuchang City 許昌市|许昌市[Xu3 chang1 Shi4], Henan
+鸡冠区	ji1 guan1 qu1	1:guan1	Jiguan, a district of Jixi City 雞西市|鸡西市[Ji1 xi1 Shi4], Heilongjiang
+鸭绿江	ya1 lu4 jiang1	1:lu4	Yalu River, forming part of the China-Korea border
+麦盖提县	mai4 ge3 ti2 xian4	1:ge3	Makit, a county in Kashgar City 喀什市[Ka1 shi2 Shi4], Xinjiang
+龙圩区	long2 xu1 qu1	1:xu1	Longxu, a district of Wuzhou City 梧州市[Wu2 zhou1 Shi4], Guangxi

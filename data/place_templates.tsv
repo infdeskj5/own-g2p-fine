@@ -1,0 +1,39 @@
+# Sentence templates for g2p/places.py. {P}: the place. split: train (training sentences) or test (test_places.jsonl,
+# never trained on), so a score on the test templates shows whether the model learned the place or the template.
+# Only the place's labelled characters are labelled; the other characters of a template keep no label.
+split	template
+train	我老家在{P}
+train	他下个月要去{P}出差
+train	{P}的天气怎么样
+train	从北京到{P}要多长时间
+train	我们公司在{P}有一个分部
+train	她在{P}住了十年
+train	{P}离这里远吗
+train	听说{P}的小吃很有名
+train	明天的航班飞往{P}
+train	他是{P}人
+train	这批货物来自{P}
+train	{P}最近下了一场大雨
+train	我想了解一下{P}的历史
+train	记者从{P}发回报道
+train	会议将在{P}举行
+train	他们开车去了{P}
+train	{P}的房价涨了不少
+train	我在{P}读的大学
+train	那家工厂搬到了{P}
+train	{P}有很多好玩的地方
+train	暑假我们打算去{P}旅游
+train	这条高速公路通往{P}
+train	请问去{P}的火车几点出发
+train	{P}的人口有多少
+train	他最近调到{P}工作了
+train	导航显示前方就是{P}
+train	我对{P}的印象很好
+train	{P}警方正在调查此事
+test	欢迎来到{P}
+test	{P}今天的气温是多少
+test	我的朋友在{P}开了一家店
+test	下周我要回{P}看父母
+test	{P}发生了一起交通事故
+test	有没有去{P}的大巴
+test	关于{P}的新闻

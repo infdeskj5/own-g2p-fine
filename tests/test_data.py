@@ -76,3 +76,21 @@ def test_names():
         for i, p in r["labels"]:
             assert p in table[r["text"][i]] and len(table[r["text"][i]]) > 1
             assert any(p in ps and r["text"][i] in s for s, ps in sur.items())
+
+
+def test_places():
+    from g2p import places
+    from g2p.prepare import load_table
+    table = load_table(None)
+    assert places.clash("他去了成都市区", 3, 2, [4], {"都市"}) and not places.clash("他去了成都市区", 3, 3, [4], {"都市"})
+    assert not places.clash("成都市的天气", 0, 3, [1], {"成都", "都市"})
+    train, test, dev = places.generate(table, per=5, per_test=2, per_dev=1)
+    assert train and test and dev and train == places.generate(table, per=5, per_test=2, per_dev=3)[0]
+    texts = [{r["text"] for r in x} for x in (train, test, dev)]
+    assert not texts[0] & texts[1] and not texts[0] & texts[2] and not texts[1] & texts[2]
+    known = dict(places.places(table))
+    for r in train + test + dev:
+        for i, p in r["labels"]:
+            c = r["text"][i]
+            assert p in table[c] and len(table[c]) > 1
+            assert any(p in v.values() and c in w for w, v in known.items())
