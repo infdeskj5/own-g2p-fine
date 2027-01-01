@@ -34,6 +34,9 @@ on:
       init_from:
         description: "Weights of init_checkpoint to start from: best (best.pt) or last (state.pt)"
         default: "best"
+      export_weights:
+        description: "Weights to export when training ends: best (best dev, best.pt) or last (the last step; use it when the dev set cannot see what the fine-tuning adds)"
+        default: "best"
       silver_tag:
         description: "Release of this repository whose silver.jsonl.gz (silver.yml) adds silver readings (empty = none)"
         default: ""
@@ -160,9 +163,13 @@ jobs:
             exit 0
           fi
           gh workflow run train.yml --ref "${{ github.ref_name }}" -f mode=full -f encoder="${{ inputs.encoder }}" \
-            -f revision="${{ inputs.revision }}" -f epochs="${{ inputs.epochs }}" -f lr="${{ inputs.lr }}" -f head_lr="${{ inputs.head_lr }}" -f cap="${{ inputs.cap }}" -f cap_mode="${{ inputs.cap_mode }}" -f silver_tag="${{ inputs.silver_tag }}" -f names="${{ inputs.names }}" -f release_tag="${{ inputs.release_tag }}" -f prerelease="${{ inputs.prerelease }}" \
+            -f revision="${{ inputs.revision }}" -f epochs="${{ inputs.epochs }}" -f lr="${{ inputs.lr }}" -f head_lr="${{ inputs.head_lr }}" -f cap="${{ inputs.cap }}" -f cap_mode="${{ inputs.cap_mode }}" -f silver_tag="${{ inputs.silver_tag }}" -f names="${{ inputs.names }}" -f export_weights="${{ inputs.export_weights }}" -f release_tag="${{ inputs.release_tag }}" -f prerelease="${{ inputs.prerelease }}" \
             -f max_rounds="${{ inputs.max_rounds }}" -f resume_run="${{ github.run_id }}" -f round="$next" -f commit="$COMMIT"
           echo "Round $next started." >> "$GITHUB_STEP_SUMMARY"
+      - name: Use the last weights
+        if: inputs.export_weights == 'last' && (inputs.mode == 'smoke' || hashFiles('build/train/done') != '' || env.EXPORT == '1')
+        run: |
+          python -c "import torch; s = torch.load('build/train/state.pt', map_location='cpu', weights_only=True); print('step', s['step'], 'of', s['total']); torch.save(s['model'], 'build/train/best.pt')"
       - name: Export and score
         if: inputs.mode == 'smoke' || hashFiles('build/train/done') != '' || env.EXPORT == '1'
         run: python -m g2p.export ${{ inputs.mode == 'smoke' && '--limit 300' || '--strict' }}
