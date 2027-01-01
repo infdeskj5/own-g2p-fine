@@ -11,7 +11,9 @@ A sentence is dropped when a dictionary word other than the surname covers a cha
 data/surname_words.txt, CC-CEDICT words that hold a surname character (build it with --build-words).
 
 g2p/prepare.py always writes the test templates' sentences to test_names.jsonl (scored like the other tests)
-and with --names adds the train templates' sentences to the training data.
+and with --names adds the train templates' sentences to the training data, and a few more of them, with other
+names, to the dev set: so the checkpoint chosen by the dev score is one that reads the surnames (the dev set of
+CPP and AISHELL-3 alone cannot see them, and a fine-tuning on names had its best dev score at step 0).
 
   python -m g2p.names --build-words --cedict cedict_1_0_ts_utf-8_mdbg.zip   (rewrites data/surname_words.txt)
   python -m g2p.names [--per 120] [--per-test 12]                           (prints a sample)
@@ -69,15 +71,17 @@ def clash(text, at, n, dict_words):
     return False
 
 
-def generate(table, per=120, per_test=12, seed=13):
-    """(train rows, test rows) in prepare.py's format: {"id", "split", "text", "labels"}."""
+def generate(table, per=120, per_test=12, per_dev=6, seed=13):
+    """(train rows, test rows, dev rows) in prepare.py's format: {"id", "split", "text", "labels"}.
+    The dev sentences use the train templates with other names; they are made last, so the train and test
+    sentences do not depend on per_dev."""
     given, dict_words = given_chars(table), words()
     temps = rows(DATA / "name_templates.tsv")
-    out = {"train": [], "test": []}
+    out = {"train": [], "test": [], "dev": []}
     seen = set()
     rnd = random.Random(seed)
-    for split, count in (("train", per), ("test", per_test)):
-        ts = [t["template"] for t in temps if t["split"] == split]
+    for split, count in (("train", per), ("test", per_test), ("dev", per_dev)):
+        ts = [t["template"] for t in temps if t["split"] == ("train" if split == "dev" else split)]
         for s, ps in surnames(table):
             made = tries = 0
             while made < count and tries < count * 30:
@@ -94,7 +98,7 @@ def generate(table, per=120, per_test=12, seed=13):
                 seen.add(text)
                 out[split].append({"id": f"names/{split}/{len(out[split])}", "split": split, "text": text, "labels": labels})
                 made += 1
-    return out["train"], out["test"]
+    return out["train"], out["test"], out["dev"]
 
 
 def build_words(cedict_zip):
@@ -126,8 +130,8 @@ def main():
         return
     from .prepare import load_table
     table = load_table(None)
-    train, test = generate(table, a.per, a.per_test)
-    print(f"train {len(train)}, test {len(test)}")
+    train, test, dev = generate(table, a.per, a.per_test)
+    print(f"train {len(train)}, test {len(test)}, dev {len(dev)}")
     for r in train[:: max(1, len(train) // 30)] + test[:: max(1, len(test) // 10)]:
         print(r["id"], r["text"], r["labels"])
 

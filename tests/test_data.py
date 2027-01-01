@@ -66,11 +66,13 @@ def test_names():
     table = load_table(None)
     assert names.clash("华丽说", 0, 1, {"华丽"}) and not names.clash("华丽说", 0, 2, {"华丽"})
     assert not names.clash("老纪说", 1, 1, {"老人"})
-    train, test = names.generate(table, per=20, per_test=3)
-    assert train and test and train == names.generate(table, per=20, per_test=3)[0]
-    assert not {r["text"] for r in train} & {r["text"] for r in test}
+    train, test, dev = names.generate(table, per=20, per_test=3, per_dev=2)
+    assert train and test and dev and train == names.generate(table, per=20, per_test=3, per_dev=5)[0]
+    texts = [{r["text"] for r in x} for x in (train, test, dev)]
+    assert not texts[0] & texts[1] and not texts[0] & texts[2] and not texts[1] & texts[2]
+    assert {r["split"] for r in dev} == {"dev"}
     sur = {r["surname"]: r["reading"].split() for r in names.rows(names.DATA / "surnames.tsv")}
-    for r in train + test:
+    for r in train + test + dev:
         for i, p in r["labels"]:
             assert p in table[r["text"][i]] and len(table[r["text"][i]]) > 1
             assert any(p in ps and r["text"][i] in s for s, ps in sur.items())

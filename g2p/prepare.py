@@ -9,7 +9,8 @@ Only sources whose licence allows commercial use (pinned, see common.py):
   silver    optional (--silver file.jsonl): free text labelled where independent systems agree
             (g2p/silver.py); kept while a (character, reading) pair has fewer labels than --cap
   names     g2p/names.py: surnames read differently from their character (纪 ji3, 任 ren2...) in sentence
-            templates. The test templates always give test_names.jsonl; --names adds the train templates.
+            templates. The test templates always give test_names.jsonl; --names adds the train templates'
+            sentences to train.jsonl and some more of them (other names) to dev.jsonl.
 
 Readings table (which characters are polyphones and which readings they have):
   data/readings_table.tsv (g2p/table.py: CC-CEDICT, CC BY-SA 4.0, + CPP's list), then data/candidates.tsv
@@ -199,7 +200,7 @@ def main():
     ap.add_argument("--boost", default=str(ROOT / "data" / "boost.tsv"),
                     help="char<TAB>cap: a higher cap for characters the model still gets wrong (empty = none)")
     ap.add_argument("--no-aishell", action="store_true")
-    ap.add_argument("--names", action="store_true", help="add g2p/names.py's training sentences")
+    ap.add_argument("--names", action="store_true", help="add g2p/names.py's training sentences (and its dev sentences to dev.jsonl)")
     a = ap.parse_args()
     work, out = Path(a.work), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -234,8 +235,8 @@ def main():
         sources.append(("silver", load_silver(a.silver), False))
     if not a.no_aishell:
         sources.append(("aishell3", load_aishell(work, "train"), True))
-    names_train, names_test = names.generate(table)
-    sources.append(("names", iter(names_test + (names_train if a.names else [])), False))
+    names_train, names_test, names_dev = names.generate(table)
+    sources.append(("names", iter(names_test + (names_train + names_dev if a.names else [])), False))
     for name, it, sandhi in sources:
         for row in it:
             if row := clean(row, sandhi):
