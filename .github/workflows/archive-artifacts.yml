@@ -85,7 +85,13 @@ jobs:
             unzip -tq "$asset"
             echo "$asset $(stat -c %s "$asset") bytes"
           done < artifacts.tsv
-          (cd out && sha256sum *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          # Keep the sums of the release's other files: this run uploads only its own zips.
+          old=$(mktemp)
+          gh release download "$TAG" --repo "$REPO" -p SHA256SUMS.txt -O "$old" 2>/dev/null || : > "$old"
+          (cd out && sha256sum *.zip > new.sums)
+          awk 'NR == FNR { new[$2] = 1; next } !($2 in new)' out/new.sums "$old" | cat - out/new.sums | sort -k2 > out/SHA256SUMS.txt
+          rm out/new.sums
+          cat out/SHA256SUMS.txt
           df -h .
 
       - name: Write release notes
@@ -99,6 +105,13 @@ jobs:
             echo
             echo "| File | Workflow | Run | Commit | Branch | Created | Size |"
             echo "|---|---|---|---|---|---|---|"
+            # The index rows of the release's earlier files, except the ones this run uploads again.
+            gh release view "$TAG" --repo "$REPO" --json body --jq .body 2>/dev/null \
+              | awk '/^## Index/ { on = 1; next } on && /^\| `/' \
+              | while IFS= read -r row; do
+                  f=$(printf '%s\n' "$row" | sed -E 's/^\| `([^`]*)`.*/\1/')
+                  [ -e "out/$f" ] || printf '%s\n' "$row"
+                done
             while IFS=$'\t' read -r id name run size created; do
               info=$(gh api "repos/$REPO/actions/runs/$run" --jq '[.name, .head_sha[0:7], .head_branch] | @tsv')
               IFS=$'\t' read -r wf sha branch <<< "$info"
